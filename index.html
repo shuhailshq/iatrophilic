@@ -532,6 +532,11 @@
       html[data-theme="light"] .wm {
         color: #9a9aa3;
       }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
       #dbg {
         margin-top: 28px;
         padding: 10px 12px;
@@ -2158,10 +2163,40 @@
       themeBtn.addEventListener("click", () => {
         buzz(7);
         const light = document.documentElement.dataset.theme !== "light";
-        applyTheme(light);
         try {
           localStorage.setItem("medlex-theme", light ? "light" : "dark");
         } catch (e) {}
+        const swap = () => applyTheme(light);
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (!document.startViewTransition || reduce) {
+          swap();
+          return;
+        }
+        const r = themeBtn.getBoundingClientRect(),
+          x = r.left + r.width / 2,
+          y = r.top + r.height / 2,
+          radius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+          );
+        const vt = document.startViewTransition(swap);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 2200,
+              easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        });
       });
 
       const brandBtn = document.getElementById("brandBtn"),
