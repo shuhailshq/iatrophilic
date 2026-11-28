@@ -20,6 +20,12 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (localStorage.getItem("medlex-theme") === "light")
+          document.documentElement.setAttribute("data-theme", "light");
+      } catch (e) {}
+    </script>
     <style>
       :root {
         color-scheme: dark;
@@ -448,6 +454,84 @@
         color: var(--muted);
         margin: 0;
       }
+      .topr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .theme-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        flex-shrink: 0;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.2s,
+          border-color 0.2s;
+      }
+      .theme-btn:active {
+        transform: scale(0.92);
+      }
+      .theme-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f5f5f2;
+        --panel: #ffffff;
+        --panel2: #f0f0ec;
+        --line: #e2e2dc;
+        --text: #111114;
+        --muted: #6b6b74;
+        --accent: #111114;
+      }
+      html[data-theme="light"] .searchrow:focus-within,
+      html[data-theme="light"] .clear:focus-visible {
+        border-color: #b5b5bd;
+      }
+      html[data-theme="light"] .searchrow input::placeholder {
+        color: #9a9aa3;
+      }
+      html[data-theme="light"] .clear:hover,
+      html[data-theme="light"] .clear:active {
+        background: #e6e6e1;
+      }
+      html[data-theme="light"] .tag:hover,
+      html[data-theme="light"] .tag:active {
+        background: #eaeae4;
+      }
+      html[data-theme="light"] .chip:hover,
+      html[data-theme="light"] .tagitem:hover {
+        border-color: #b5b5bd;
+      }
+      html[data-theme="light"] .install-btn:hover {
+        border-color: #c4c4cc;
+      }
+      html[data-theme="light"] .install-btn:active {
+        background: #e6e6e1;
+        border-color: #b5b5bd;
+      }
+      html[data-theme="light"] .part span,
+      html[data-theme="light"] .why,
+      html[data-theme="light"] .loading {
+        color: #4a4a52;
+      }
+      html[data-theme="light"] .linkbtn,
+      html[data-theme="light"] .more a,
+      html[data-theme="light"] .wm {
+        color: #9a9aa3;
+      }
       #dbg {
         margin-top: 28px;
         padding: 10px 12px;
@@ -558,6 +642,73 @@
           font-size: 24px;
         }
       }
+      @media (prefers-color-scheme: light) {
+        :root {
+          color-scheme: light;
+          --bg: #f7f7f8;
+          --panel: #ffffff;
+          --panel2: #f1f1f4;
+          --line: #e2e2e8;
+          --text: #111114;
+          --muted: #6b6b75;
+          --accent: #111114;
+        }
+        .install-btn:hover {
+          border-color: #a1a1aa;
+        }
+        .install-btn:active {
+          background: #e4e4ea;
+          border-color: #a1a1aa;
+        }
+        .searchrow:focus-within {
+          border-color: #a1a1aa;
+        }
+        .searchrow input::placeholder {
+          color: #9a9aa3;
+        }
+        .clear:hover,
+        .clear:active {
+          background: #e4e4ea;
+          border-color: #a1a1aa;
+        }
+        .clear:focus-visible {
+          border-color: #a1a1aa;
+        }
+        .chip:hover,
+        .tagitem:hover {
+          border-color: #a1a1aa;
+        }
+        .tag:hover,
+        .tag:active {
+          background: #ececf0;
+          border-color: #a1a1aa;
+        }
+        .tag:focus-visible {
+          border-color: #6b6b75;
+        }
+        .more a {
+          color: #8a8a94;
+        }
+        .why,
+        .loading {
+          color: #55555f;
+        }
+        .part span {
+          color: #4a4a52;
+        }
+        .linkbtn {
+          color: #8a8a94;
+        }
+        .wm {
+          color: #a1a1aa;
+        }
+        #dbg .bad {
+          color: #c0392b;
+        }
+        #dbg .good {
+          color: #3f7a12;
+        }
+      }
     </style>
   </head>
   <body>
@@ -570,24 +721,45 @@
             aria-hidden="true"
           ></span>
         </div>
-        <button
-          class="install-btn"
-          id="installBtn"
-          type="button"
-          aria-label="Install on device"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="topr">
+          <button
+            class="theme-btn"
+            id="themeBtn"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Light / dark mode"
           >
-            <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 13h10" /></svg
-          ><span>Install on device</span>
-        </button>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" />
+            </svg>
+          </button>
+          <button
+            class="install-btn"
+            id="installBtn"
+            type="button"
+            aria-label="Install on device"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 13h10" /></svg
+            ><span>Install on device</span>
+          </button>
+        </div>
       </div>
       <section class="searchbox">
         <div class="searchrow">
@@ -737,26 +909,26 @@
               return [x.slice(0, i).trim(), x.slice(i + 1).trim()];
             }),
         );
-Object.assign(
-  PREFIXES,
-  parse(
-    `a=without, absence of;ab=away from;ad=toward;ambi=both;amphi=both sides;ana=up, again, backward;an=without, absence of;aniso=unequal;ante=before, forward;anti=against;apo=away from;auto=self;bi=two;bio=life;brachy=short;brady=slow;cata=down;circum=around;co=together;con=with;contra=against;de=down, away from;dextro=right;di=two;dia=through, across;dis=apart, separation;dys=difficult, painful, abnormal;ec=out;ecto=outside;endo=within;en=within;epi=upon, above;eu=good, normal;ex=out, away from;exo=outside;extra=outside, beyond;hetero=different;hemi=half;holo=whole;homo=same;hyper=excessive, above normal;hypo=below normal, deficient;hydro=water;infra=below, beneath;iso=equal, same;inter=between;intra=within;intro=into;juxta=near;levo=left;macro=large;mal=bad, abnormal;mega=large;megalo=large;mes=middle;meso=middle;meta=change, after, beyond;micro=small;mono=one;multi=many;neo=new;non=not;oligo=few, scanty;ortho=straight, normal;pan=all;pachy=thick;para=beside, near, beyond, abnormal;per=through, excessive;peri=around;poly=many, excessive;post=after;pre=before;pseudo=false, resembling but not genuine;quadri=four;re=again, back;retro=behind, backward;semi=half;sinistro=left;sub=below, under;super=above;supra=above;sym=together;syn=together;tachy=fast, rapid;trans=across, through, beyond;tri=three;tetra=four;ultra=beyond;uni=one;xeno=foreign;allo=other, different;proto=first;pro=before, forward, in favor of;dipl=double;hexa=six;hepta=seven;octa=eight;penta=five;deca=ten;idio=individual, one's own;chemo=chemical;pharmaco=drug, medicine;panto=all, entire;homeo=same, constant;normo=normal`
-  ),
-);
+      Object.assign(
+        PREFIXES,
+        parse(
+          `a=without, absence of;ab=away from;ad=toward;ambi=both;amphi=both sides;ana=up, again, backward;an=without, absence of;aniso=unequal;ante=before, forward;anti=against;apo=away from;auto=self;bi=two;bio=life;brachy=short;brady=slow;cata=down;circum=around;co=together;con=with;contra=against;de=down, away from;dextro=right;di=two;dia=through, across;dis=apart, separation;dys=difficult, painful, abnormal;ec=out;ecto=outside;endo=within;en=within;epi=upon, above;eu=good, normal;ex=out, away from;exo=outside;extra=outside, beyond;hetero=different;hemi=half;holo=whole;homo=same;hyper=excessive, above normal;hypo=below normal, deficient;hydro=water;infra=below, beneath;iso=equal, same;inter=between;intra=within;intro=into;juxta=near;levo=left;macro=large;mal=bad, abnormal;mega=large;megalo=large;mes=middle;meso=middle;meta=change, after, beyond;micro=small;mono=one;multi=many;neo=new;non=not;oligo=few, scanty;ortho=straight, normal;pan=all;pachy=thick;para=beside, near, beyond, abnormal;per=through, excessive;peri=around;poly=many, excessive;post=after;pre=before;pseudo=false, resembling but not genuine;quadri=four;re=again, back;retro=behind, backward;semi=half;sinistro=left;sub=below, under;super=above;supra=above;sym=together;syn=together;tachy=fast, rapid;trans=across, through, beyond;tri=three;tetra=four;ultra=beyond;uni=one;xeno=foreign;allo=other, different;proto=first;pro=before, forward, in favor of;dipl=double;hexa=six;hepta=seven;octa=eight;penta=five;deca=ten;idio=individual, one's own;chemo=chemical;pharmaco=drug, medicine;panto=all, entire;homeo=same, constant;normo=normal`,
+        ),
+      );
 
-Object.assign(
-  ROOTS,
-  parse(
-    `abdomin=abdomen;acin=acinus, small air-sac cluster;acous=hearing;acr=extremity, peak;aden=gland;adip=fat;adren=adrenal gland;aer=air;alb=white;alges=pain sensation;alveol=alveolus, air sac;ambly=dull, dim;amnio=amnion;an=anus;andr=male;angi=blood vessel;ankyl=stiff, bent;anter=front;anthrac=coal;aort=aorta;append=appendix;aqu=water;arachn=spider, arachnoid;arter=artery;arteri=artery;arteriol=arteriole;arthr=joint;articul=joint;asthen=weakness;atel=incomplete;ather=fatty plaque;atri=atrium;audi=hearing;aur=ear;axill=armpit;bacteri=bacteria;balan=glans penis;bar=weight, pressure;bas=base;bil=bile;bili=bile;blast=immature cell;blephar=eyelid;bleph=eyelid;brachi=arm;bronch=bronchus, airway;bronchi=bronchus;bronchiol=bronchiole;bucc=cheek;burs=bursa;calc=calcium;calcane=heel bone;capn=carbon dioxide;carcin=cancer;carcino=cancer;card=heart;cardi=heart;carp=wrist;carotid=carotid artery;caud=tail, lower part;cec=cecum;celi=abdomen;cellul=cell;cephal=head;cerebell=cerebellum;cerebr=brain;cervic=neck, cervix;cheil=lip;chir=hand;chlor=green;chol=bile;cholangi=bile duct;cholecyst=gallbladder;choledoch=common bile duct;chondr=cartilage;chori=chorion;chrom=colour;chron=time;cirrh=yellow, scarring;clavic=clavicle;coagul=clotting;coccy=coccyx;cochle=cochlea;coel=body cavity;col=colon;colon=colon;colp=vagina;conjunctiv=conjunctiva;cor=heart;corne=cornea;coron=crown, coronary vessels;cortic=cortex;cost=rib;crani=skull;crin=secrete;cry=cold;crypt=hidden;cutane=skin;cyan=blue;cyst=bladder, sac;cyt=cell;dacry=tear;dactyl=finger or toe;dent=tooth;derm=skin;dermat=skin;dendr=branch;diaphragmat=diaphragm;dips=thirst;disc=disc;divertic=diverticulum;dors=back;duoden=duodenum;dur=hard, dura mater;ech=sound;ectop=out of place;edem=swelling, fluid;electr=electricity;embol=plug;embry=embryo;emes=vomiting;emphys=to inflate;encephal=brain;enter=intestine;eosin=eosin-staining;epiderm=outer skin;epididym=epididymis;epiglott=epiglottis;episi=vulva;epitheli=epithelium;erythr=red;esophag=oesophagus;esthes=sensation;eti=cause;fasci=fascia;febr=fever;femor=femur;fet=fetus;fibr=fibre;fibro=fibrous tissue;fibul=fibula;fistul=fistula;flatus=gas;gamet=gamete;gangli=ganglion;gastr=stomach;gen=origin, producing;genit=genitals;ger=old age;gest=pregnancy;gingiv=gums;glauc=grey-blue;gli=glue, glial cells;glomerul=glomerulus;gloss=tongue;gluc=glucose;glyc=sugar;glycos=glucose;gnath=jaw;gon=seed, genitals;goni=angle;gonad=gonad;granul=granule;graph=record;gravid=pregnant;gyn=woman;gyne=woman;hal=breath;hem=blood;hemat=blood;hemangi=blood vessel;hepat=liver;herni=hernia;hidr=sweat;hist=tissue;humer=humerus;hydr=water;hymen=hymen;hypn=sleep;hyster=uterus;iatr=treatment, physician;ichthy=fish;ile=ileum;ili=ilium;immun=immune;infarct=tissue death;inguin=groin;insul=insulin, islet;ischi=ischium;ischem=restricted blood supply;jejun=jejunum;kal=potassium;kary=nucleus;karyo=nucleus;kerat=cornea, keratin;ket=ketone;kinesi=movement;kin=movement;kyph=hump;labi=lip;lacrim=tear;lact=milk;lamin=thin layer;lapar=abdominal wall;laryng=larynx;later=side;leuk=white;lingu=tongue;lip=fat;lith=stone;lob=lobe;lord=bent forward;lumb=lower back;lymph=lymph;lymphaden=lymph node;lys=breakdown;malac=softening;mamm=breast;mast=breast;maxill=upper jaw;meat=opening;medi=middle;medull=marrow, medulla;megal=large;melan=black;men=menstruation;mening=meninges;meningi=meninges;ment=mind;mesenter=mesentery;metr=uterus;metri=uterus;mnem=memory;morph=form;mort=death;mot=movement;muc=mucus;muscul=muscle;mut=change;my=muscle;myc=fungus;mydri=wide pupil;myel=bone marrow, spinal cord;myocardi=heart muscle;myos=muscle;myo=muscle;myring=eardrum;narc=stupor;nas=nose;nat=birth;necr=death of tissue;nephr=kidney;neur=nerve;neutr=neutral;noct=night;nucle=nucleus;nutri=nourishment;obstetr=childbirth;ocul=eye;odont=tooth;olecran=elbow;onc=tumour;onco=tumour;onych=nail;oo=egg;oophor=ovary;ophthalm=eye;opt=eye, vision;or=mouth;orch=testis;orchi=testis;organ=organ;orth=straight;ot=ear;ov=egg;ovari=ovary;ox=oxygen;oxy=oxygen, sharp;palat=palate;pancreat=pancreas;papill=nipple-like projection;par=give birth;parathyroid=parathyroid gland;pariet=wall;patell=kneecap;path=disease;pector=chest;ped=child;pedi=foot;pelv=pelvis;pen=penis;pept=digestion;perine=perineum;peritone=peritoneum;petr=stone;phag=eat, engulf;phak=lens;phac=lens;phalang=finger or toe bone;phalanx=finger or toe bone;pharmac=drug;pharyng=pharynx;phas=speech;phil=attracted to;phleb=vein;phob=fear;phon=voice, sound;phot=light;phos=light;phren=diaphragm, mind;phys=nature, body;pil=hair;pituit=pituitary;plas=formation, growth;plasm=plasma;platy=flat;pleur=pleura, lung lining;pneum=air, lung;pneumat=air;pneumon=lung;pod=foot;poie=formation;pont=pons, bridge;por=pore, passage;proct=rectum, anus;prostat=prostate;psych=mind;pub=pubis;pulmon=lung;pupill=pupil;py=pus;pyel=renal pelvis;pylor=pylorus;pyr=fire, fever;rachi=spine;radi=radius, ray;radicul=nerve root;rect=rectum;ren=kidney;reticul=network;retin=retina;rhin=nose;rhiz=root;rhythm=rhythm;sacr=sacrum;salping=tube;sarc=flesh;scapul=shoulder blade;schiz=split;schisto=split, cleft;scler=hard, sclera;scoli=curved;scop=to view;seb=sebum;sect=cut;semin=semen;sen=old;sept=septum, partition, wall;ser=serum;sial=saliva;sider=iron;sin=sinus;sinistr=left;sinusoid=small vascular channel;somat=body;son=sound;spermat=sperm;sphygm=pulse;sphyx=pulse;spir=breathing;splen=spleen;spondyl=vertebra;squam=scale;staphyl=cluster, uvula;stas=standing still;steat=fat;sten=narrow;stern=sternum;steth=chest;stomat=mouth;strept=twisted chain;sudor=sweat;sulc=groove;synov=synovial fluid;tars=ankle;ten=tendon;tendin=tendon;tens=stretch;test=testis;tetan=rigid;thalam=thalamus;thec=sheath;therm=heat;thorac=chest;thromb=clot;thym=thymus, mind;thyr=thyroid;tibi=tibia;toc=birth;tom=cutting;ton=tension, tone;tono=tone, tension, pressure;tonsill=tonsil;top=place;tox=poison;toxic=poison;trache=trachea;trich=hair;troph=nourishment, growth;tub=tube;tuberc=small swelling;tympan=eardrum;ulcer=ulcer;uln=ulna;umbilic=navel;ungu=nail;ur=urine;ureter=ureter;urethr=urethra;urin=urine;uter=uterus;uvul=uvula;vag=vagus nerve;vagin=vagina;valv=valve;valvul=valve;varic=dilated vein;vas=vessel;vascul=vessel;ven=vein;venul=venule;ventr=belly side;ventricul=ventricle;vers=turn;vertebr=vertebra;vesic=bladder, blister;vestibul=vestibule;vir=virus;viscer=internal organs;vit=life;vitre=glass;vulv=vulva;xanth=yellow;xer=dry;zo=animal;zyg=joined;zym=enzyme;acromi=acromion;acetabul=acetabulum;aponeur=aponeurosis;annul=ring;corpus=body;cil=cilium, eyelash;epiplo=omentum;fove=pit, depression;glute=buttock;halluc=great toe;haust=haustra;irid=iris;jugul=jugular vein;labyrinth=inner ear labyrinth;macul=spot;mandib=mandible;mastoid=mastoid process;mesocol=mesocolon;metacarp=metacarpal;metatars=metatarsal;nasopharyng=nasopharynx;neurogl=neuroglia;neurohypophys=posterior pituitary;oligodendr=oligodendrocyte;oropharyng=oropharynx;parenchym=functional tissue of an organ;perichondr=perichondrium;periost=periosteum;proxim=nearer to the trunk;rhabdomy=skeletal muscle;rostr=beak, anterior part;saphen=saphenous vein;sigmoid=sigmoid colon;somn=sleep;sphincter=sphincter muscle;staped=stapes;subcutane=under the skin;synapt=synapse;trochanter=bone prominence;xiphoid=xiphoid process;zygomat=zygomatic bone;chem=chemical;chemot=chemical stimulus;oste=bone;osteo=bone;osteocyt=bone cell;osteoclast=bone-resorbing cell;osteoblast=bone-forming cell;retinacul=retinaculum;vill=villus;zygom=zygoma;erythrocyt=red blood cell;lymphocyt=lymphocyte;fibrin=fibrin;keratin=keratin;splanchn=internal organs;thel=nipple;grav=heavy;cycl=circle, cycle;myx=mucus;norm=normal;oss=bone;ossi=bone;osseo=bony;phosph=phosphorus`
-  ),
-);
+      Object.assign(
+        ROOTS,
+        parse(
+          `abdomin=abdomen;acin=acinus, small air-sac cluster;acous=hearing;acr=extremity, peak;aden=gland;adip=fat;adren=adrenal gland;aer=air;alb=white;alges=pain sensation;alveol=alveolus, air sac;ambly=dull, dim;amnio=amnion;an=anus;andr=male;angi=blood vessel;ankyl=stiff, bent;anter=front;anthrac=coal;aort=aorta;append=appendix;aqu=water;arachn=spider, arachnoid;arter=artery;arteri=artery;arteriol=arteriole;arthr=joint;articul=joint;asthen=weakness;atel=incomplete;ather=fatty plaque;atri=atrium;audi=hearing;aur=ear;axill=armpit;bacteri=bacteria;balan=glans penis;bar=weight, pressure;bas=base;bil=bile;bili=bile;blast=immature cell;blephar=eyelid;bleph=eyelid;brachi=arm;bronch=bronchus, airway;bronchi=bronchus;bronchiol=bronchiole;bucc=cheek;burs=bursa;calc=calcium;calcane=heel bone;capn=carbon dioxide;carcin=cancer;carcino=cancer;card=heart;cardi=heart;carp=wrist;carotid=carotid artery;caud=tail, lower part;cec=cecum;celi=abdomen;cellul=cell;cephal=head;cerebell=cerebellum;cerebr=brain;cervic=neck, cervix;cheil=lip;chir=hand;chlor=green;chol=bile;cholangi=bile duct;cholecyst=gallbladder;choledoch=common bile duct;chondr=cartilage;chori=chorion;chrom=colour;chron=time;cirrh=yellow, scarring;clavic=clavicle;coagul=clotting;coccy=coccyx;cochle=cochlea;coel=body cavity;col=colon;colon=colon;colp=vagina;conjunctiv=conjunctiva;cor=heart;corne=cornea;coron=crown, coronary vessels;cortic=cortex;cost=rib;crani=skull;crin=secrete;cry=cold;crypt=hidden;cutane=skin;cyan=blue;cyst=bladder, sac;cyt=cell;dacry=tear;dactyl=finger or toe;dent=tooth;derm=skin;dermat=skin;dendr=branch;diaphragmat=diaphragm;dips=thirst;disc=disc;divertic=diverticulum;dors=back;duoden=duodenum;dur=hard, dura mater;ech=sound;ectop=out of place;edem=swelling, fluid;electr=electricity;embol=plug;embry=embryo;emes=vomiting;emphys=to inflate;encephal=brain;enter=intestine;eosin=eosin-staining;epiderm=outer skin;epididym=epididymis;epiglott=epiglottis;episi=vulva;epitheli=epithelium;erythr=red;esophag=oesophagus;esthes=sensation;eti=cause;fasci=fascia;febr=fever;femor=femur;fet=fetus;fibr=fibre;fibro=fibrous tissue;fibul=fibula;fistul=fistula;flatus=gas;gamet=gamete;gangli=ganglion;gastr=stomach;gen=origin, producing;genit=genitals;ger=old age;gest=pregnancy;gingiv=gums;glauc=grey-blue;gli=glue, glial cells;glomerul=glomerulus;gloss=tongue;gluc=glucose;glyc=sugar;glycos=glucose;gnath=jaw;gon=seed, genitals;goni=angle;gonad=gonad;granul=granule;graph=record;gravid=pregnant;gyn=woman;gyne=woman;hal=breath;hem=blood;hemat=blood;hemangi=blood vessel;hepat=liver;herni=hernia;hidr=sweat;hist=tissue;humer=humerus;hydr=water;hymen=hymen;hypn=sleep;hyster=uterus;iatr=treatment, physician;ichthy=fish;ile=ileum;ili=ilium;immun=immune;infarct=tissue death;inguin=groin;insul=insulin, islet;ischi=ischium;ischem=restricted blood supply;jejun=jejunum;kal=potassium;kary=nucleus;karyo=nucleus;kerat=cornea, keratin;ket=ketone;kinesi=movement;kin=movement;kyph=hump;labi=lip;lacrim=tear;lact=milk;lamin=thin layer;lapar=abdominal wall;laryng=larynx;later=side;leuk=white;lingu=tongue;lip=fat;lith=stone;lob=lobe;lord=bent forward;lumb=lower back;lymph=lymph;lymphaden=lymph node;lys=breakdown;malac=softening;mamm=breast;mast=breast;maxill=upper jaw;meat=opening;medi=middle;medull=marrow, medulla;megal=large;melan=black;men=menstruation;mening=meninges;meningi=meninges;ment=mind;mesenter=mesentery;metr=uterus;metri=uterus;mnem=memory;morph=form;mort=death;mot=movement;muc=mucus;muscul=muscle;mut=change;my=muscle;myc=fungus;mydri=wide pupil;myel=bone marrow, spinal cord;myocardi=heart muscle;myos=muscle;myo=muscle;myring=eardrum;narc=stupor;nas=nose;nat=birth;necr=death of tissue;nephr=kidney;neur=nerve;neutr=neutral;noct=night;nucle=nucleus;nutri=nourishment;obstetr=childbirth;ocul=eye;odont=tooth;olecran=elbow;onc=tumour;onco=tumour;onych=nail;oo=egg;oophor=ovary;ophthalm=eye;opt=eye, vision;or=mouth;orch=testis;orchi=testis;organ=organ;orth=straight;ot=ear;ov=egg;ovari=ovary;ox=oxygen;oxy=oxygen, sharp;palat=palate;pancreat=pancreas;papill=nipple-like projection;par=give birth;parathyroid=parathyroid gland;pariet=wall;patell=kneecap;path=disease;pector=chest;ped=child;pedi=foot;pelv=pelvis;pen=penis;pept=digestion;perine=perineum;peritone=peritoneum;petr=stone;phag=eat, engulf;phak=lens;phac=lens;phalang=finger or toe bone;phalanx=finger or toe bone;pharmac=drug;pharyng=pharynx;phas=speech;phil=attracted to;phleb=vein;phob=fear;phon=voice, sound;phot=light;phos=light;phren=diaphragm, mind;phys=nature, body;pil=hair;pituit=pituitary;plas=formation, growth;plasm=plasma;platy=flat;pleur=pleura, lung lining;pneum=air, lung;pneumat=air;pneumon=lung;pod=foot;poie=formation;pont=pons, bridge;por=pore, passage;proct=rectum, anus;prostat=prostate;psych=mind;pub=pubis;pulmon=lung;pupill=pupil;py=pus;pyel=renal pelvis;pylor=pylorus;pyr=fire, fever;rachi=spine;radi=radius, ray;radicul=nerve root;rect=rectum;ren=kidney;reticul=network;retin=retina;rhin=nose;rhiz=root;rhythm=rhythm;sacr=sacrum;salping=tube;sarc=flesh;scapul=shoulder blade;schiz=split;schisto=split, cleft;scler=hard, sclera;scoli=curved;scop=to view;seb=sebum;sect=cut;semin=semen;sen=old;sept=septum, partition, wall;ser=serum;sial=saliva;sider=iron;sin=sinus;sinistr=left;sinusoid=small vascular channel;somat=body;son=sound;spermat=sperm;sphygm=pulse;sphyx=pulse;spir=breathing;splen=spleen;spondyl=vertebra;squam=scale;staphyl=cluster, uvula;stas=standing still;steat=fat;sten=narrow;stern=sternum;steth=chest;stomat=mouth;strept=twisted chain;sudor=sweat;sulc=groove;synov=synovial fluid;tars=ankle;ten=tendon;tendin=tendon;tens=stretch;test=testis;tetan=rigid;thalam=thalamus;thec=sheath;therm=heat;thorac=chest;thromb=clot;thym=thymus, mind;thyr=thyroid;tibi=tibia;toc=birth;tom=cutting;ton=tension, tone;tono=tone, tension, pressure;tonsill=tonsil;top=place;tox=poison;toxic=poison;trache=trachea;trich=hair;troph=nourishment, growth;tub=tube;tuberc=small swelling;tympan=eardrum;ulcer=ulcer;uln=ulna;umbilic=navel;ungu=nail;ur=urine;ureter=ureter;urethr=urethra;urin=urine;uter=uterus;uvul=uvula;vag=vagus nerve;vagin=vagina;valv=valve;valvul=valve;varic=dilated vein;vas=vessel;vascul=vessel;ven=vein;venul=venule;ventr=belly side;ventricul=ventricle;vers=turn;vertebr=vertebra;vesic=bladder, blister;vestibul=vestibule;vir=virus;viscer=internal organs;vit=life;vitre=glass;vulv=vulva;xanth=yellow;xer=dry;zo=animal;zyg=joined;zym=enzyme;acromi=acromion;acetabul=acetabulum;aponeur=aponeurosis;annul=ring;corpus=body;cil=cilium, eyelash;epiplo=omentum;fove=pit, depression;glute=buttock;halluc=great toe;haust=haustra;irid=iris;jugul=jugular vein;labyrinth=inner ear labyrinth;macul=spot;mandib=mandible;mastoid=mastoid process;mesocol=mesocolon;metacarp=metacarpal;metatars=metatarsal;nasopharyng=nasopharynx;neurogl=neuroglia;neurohypophys=posterior pituitary;oligodendr=oligodendrocyte;oropharyng=oropharynx;parenchym=functional tissue of an organ;perichondr=perichondrium;periost=periosteum;proxim=nearer to the trunk;rhabdomy=skeletal muscle;rostr=beak, anterior part;saphen=saphenous vein;sigmoid=sigmoid colon;somn=sleep;sphincter=sphincter muscle;staped=stapes;subcutane=under the skin;synapt=synapse;trochanter=bone prominence;xiphoid=xiphoid process;zygomat=zygomatic bone;chem=chemical;chemot=chemical stimulus;oste=bone;osteo=bone;osteocyt=bone cell;osteoclast=bone-resorbing cell;osteoblast=bone-forming cell;retinacul=retinaculum;vill=villus;zygom=zygoma;erythrocyt=red blood cell;lymphocyt=lymphocyte;fibrin=fibrin;keratin=keratin;splanchn=internal organs;thel=nipple;grav=heavy;cycl=circle, cycle;myx=mucus;norm=normal;oss=bone;ossi=bone;osseo=bony;phosph=phosphorus`,
+        ),
+      );
 
-Object.assign(
-  SUFFIXES,
-  parse(
-    `ac=pertaining to;ad=toward;al=pertaining to;ar=pertaining to;ary=pertaining to;aceous=pertaining to;aneous=pertaining to;eal=pertaining to;ic=pertaining to;ical=pertaining to;ous=pertaining to;tic=pertaining to;ular=pertaining to;ity=state or quality;ia=condition;ism=condition, process;iasis=abnormal condition, formation or presence of;ist=specialist;ician=specialist;logy=study of;ologist=specialist who studies;logist=specialist;metry=measurement;meter=measuring instrument;scopy=visual examination;scope=viewing instrument;graphy=recording process;gram=record, image;graph=recording instrument;ectomy=surgical removal;otomy=cutting into, incision;tomy=incision;ostomy=creating a surgical opening;stomy=creation of an opening;plasty=surgical repair;pexy=surgical fixation;rrhaphy=suturing;rrhage=excessive bleeding;rrhagia=excessive bleeding;rrhea=flow, discharge;rrhexis=rupture;lysis=breakdown, destruction;lytic=breaking down;genic=producing, caused by;genesis=origin, formation;gen=producing;pathy=disease;paresis=weakness, partial paralysis;plegia=paralysis;phagia=eating, swallowing;phasia=speech;phobia=fear;philia=attraction;mania=obsession;pnea=breathing;pnoea=breathing;ptosis=drooping, falling;ptysis=spitting;spasm=involuntary contraction;stasis=stopping, standing still;sthenia=strength;tripsy=crushing;trophy=growth, nourishment;stenosis=narrowing;sclerosis=hardening;malacia=softening;cele=hernia, swelling;centesis=surgical puncture to remove fluid;cyte=cell;blast=immature cell;poiesis=formation, production;penia=deficiency;cytosis=increase in cells;ase=enzyme;ide=compound;oid=resembling;form=shaped like;esis=process;ant=agent;ent=agent;ive=tending to, characterized by;ule=small;ole=small;um=noun ending;us=noun ending;ium=noun ending;ectasis=dilation;ectasia=dilation;lepsy=seizure;lexia=reading;praxia=action, movement;cusis=hearing;opia=vision;opsia=vision;algesia=pain sensation;esthesia=sensation;dynia=pain;algia=pain;iatry=medical treatment;iatric=pertaining to medical treatment;sis=condition;osis=condition, usually abnormal;emia=blood condition;aemia=blood condition;ema=swelling;megaly=enlargement;itis=inflammation;oma=mass, tumour;uria=urine condition;agogue=stimulating secretion;arche=beginning;clasis=breaking;clastic=breaking;desis=surgical binding, fusion;ectatic=abnormally dilated;genous=originating from, produced by;lithiasis=formation or presence of stones;phoresis=carrying, transmission;phylaxis=protection;phylactic=protective;plasia=formation, development;plastic=pertaining to formation or repair;plasmic=pertaining to formed substance;phonia=voice condition;pepsia=digestion;static=preventing movement or change;tome=cutting instrument;therapy=treatment;tropic=acting on, affecting;tropism=response to a stimulus;zoic=pertaining to animal life;iferous=producing, bearing;ifer=producing, bearing;escent=becoming, beginning;escence=process of becoming;philic=attracted to;phobic=fear of;phagy=eating;staltic=relating to contraction or movement;taxis=orderly movement;toxic=pertaining to poison;genetic=pertaining to genes or heredity;opsy=examination, viewing;trophic=pertaining to nourishment or growth;cide=killing, destroying;cidal=killing, destroying;crit=to separate, judge;drome=run, running together`
-  ),
-);
+      Object.assign(
+        SUFFIXES,
+        parse(
+          `ac=pertaining to;ad=toward;al=pertaining to;ar=pertaining to;ary=pertaining to;aceous=pertaining to;aneous=pertaining to;eal=pertaining to;ic=pertaining to;ical=pertaining to;ous=pertaining to;tic=pertaining to;ular=pertaining to;ity=state or quality;ia=condition;ism=condition, process;iasis=abnormal condition, formation or presence of;ist=specialist;ician=specialist;logy=study of;ologist=specialist who studies;logist=specialist;metry=measurement;meter=measuring instrument;scopy=visual examination;scope=viewing instrument;graphy=recording process;gram=record, image;graph=recording instrument;ectomy=surgical removal;otomy=cutting into, incision;tomy=incision;ostomy=creating a surgical opening;stomy=creation of an opening;plasty=surgical repair;pexy=surgical fixation;rrhaphy=suturing;rrhage=excessive bleeding;rrhagia=excessive bleeding;rrhea=flow, discharge;rrhexis=rupture;lysis=breakdown, destruction;lytic=breaking down;genic=producing, caused by;genesis=origin, formation;gen=producing;pathy=disease;paresis=weakness, partial paralysis;plegia=paralysis;phagia=eating, swallowing;phasia=speech;phobia=fear;philia=attraction;mania=obsession;pnea=breathing;pnoea=breathing;ptosis=drooping, falling;ptysis=spitting;spasm=involuntary contraction;stasis=stopping, standing still;sthenia=strength;tripsy=crushing;trophy=growth, nourishment;stenosis=narrowing;sclerosis=hardening;malacia=softening;cele=hernia, swelling;centesis=surgical puncture to remove fluid;cyte=cell;blast=immature cell;poiesis=formation, production;penia=deficiency;cytosis=increase in cells;ase=enzyme;ide=compound;oid=resembling;form=shaped like;esis=process;ant=agent;ent=agent;ive=tending to, characterized by;ule=small;ole=small;um=noun ending;us=noun ending;ium=noun ending;ectasis=dilation;ectasia=dilation;lepsy=seizure;lexia=reading;praxia=action, movement;cusis=hearing;opia=vision;opsia=vision;algesia=pain sensation;esthesia=sensation;dynia=pain;algia=pain;iatry=medical treatment;iatric=pertaining to medical treatment;sis=condition;osis=condition, usually abnormal;emia=blood condition;aemia=blood condition;ema=swelling;megaly=enlargement;itis=inflammation;oma=mass, tumour;uria=urine condition;agogue=stimulating secretion;arche=beginning;clasis=breaking;clastic=breaking;desis=surgical binding, fusion;ectatic=abnormally dilated;genous=originating from, produced by;lithiasis=formation or presence of stones;phoresis=carrying, transmission;phylaxis=protection;phylactic=protective;plasia=formation, development;plastic=pertaining to formation or repair;plasmic=pertaining to formed substance;phonia=voice condition;pepsia=digestion;static=preventing movement or change;tome=cutting instrument;therapy=treatment;tropic=acting on, affecting;tropism=response to a stimulus;zoic=pertaining to animal life;iferous=producing, bearing;ifer=producing, bearing;escent=becoming, beginning;escence=process of becoming;philic=attracted to;phobic=fear of;phagy=eating;staltic=relating to contraction or movement;taxis=orderly movement;toxic=pertaining to poison;genetic=pertaining to genes or heredity;opsy=examination, viewing;trophic=pertaining to nourishment or growth;cide=killing, destroying;cidal=killing, destroying;crit=to separate, judge;drome=run, running together`,
+        ),
+      );
       // <PURE>
       const lex = {};
       (function () {
@@ -1897,7 +2069,11 @@ Object.assign(
         if (suggestedTerms.length) sugCard.append(sugRow);
         else
           sugCard.append(
-            make("p", "emptynote", "No suggested tags. Search a term and tap Add to suggested."),
+            make(
+              "p",
+              "emptynote",
+              "No suggested tags. Search a term and tap Add to suggested.",
+            ),
           );
 
         const recCard = make("section", "card"),
@@ -1917,7 +2093,10 @@ Object.assign(
           for (const t of recentTerms) recRow.append(tagItem(t, false));
           recCard.append(head, recRow);
         } else {
-          recCard.append(head, make("p", "emptynote", "Terms you search will appear here."));
+          recCard.append(
+            head,
+            make("p", "emptynote", "Terms you search will appear here."),
+          );
         }
         result.replaceChildren(sugCard, recCard);
       }
@@ -1962,6 +2141,28 @@ Object.assign(
         updateInstallUI();
       });
       updateInstallUI();
+
+      // ---- light / dark mode ----
+      const themeBtn = document.getElementById("themeBtn");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(light) {
+        if (light) document.documentElement.setAttribute("data-theme", "light");
+        else document.documentElement.removeAttribute("data-theme");
+        themeBtn.setAttribute(
+          "aria-label",
+          light ? "Switch to dark mode" : "Switch to light mode",
+        );
+        if (themeMeta) themeMeta.content = light ? "#f5f5f2" : "#060607";
+      }
+      applyTheme(document.documentElement.dataset.theme === "light");
+      themeBtn.addEventListener("click", () => {
+        buzz(7);
+        const light = document.documentElement.dataset.theme !== "light";
+        applyTheme(light);
+        try {
+          localStorage.setItem("medlex-theme", light ? "light" : "dark");
+        } catch (e) {}
+      });
 
       const brandBtn = document.getElementById("brandBtn"),
         brandDot = document.getElementById("brandDot"),
