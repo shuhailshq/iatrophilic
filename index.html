@@ -2185,8 +2185,12 @@
         if (themeMeta) themeMeta.content = light ? "#f5f5f2" : "#060607";
       }
       applyTheme(document.documentElement.dataset.theme === "light");
+      // tension buzz that runs with the 1.2s circle: trrr.rr..r.r (on/off ms pairs, ~1.2s total)
+      const THEME_TENSION = [
+        18, 10, 18, 10, 18, 120, 18, 10, 18, 180, 18, 220, 18, 260, 18, 200, 18,
+      ];
       themeBtn.addEventListener("click", () => {
-        buzz(7);
+        buzz(THEME_TENSION);
         const light = document.documentElement.dataset.theme !== "light";
         try {
           localStorage.setItem("medlex-theme", light ? "light" : "dark");
